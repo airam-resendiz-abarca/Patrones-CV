@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PatronReciclabes.MainPage"
+             BindingContext="{Binding Source={RelativeSource Self}}"
+             BackgroundColor="Black">
+
+    <Grid ColumnDefinitions="2*,*">
+        <Grid Grid.Column="0">
+            <Image x:Name="camara" Source="{Binding Source_cam}" />
+            <Label x:Name="dir" TextColor="White" FontSize="14" Text="{Binding Texto}"
+                    FontAttributes="Bold"/>
+            <Label Text="{Binding Process_list}" TextColor="White" FontSize="14"
+                    FontAttributes="Bold" VerticalOptions="End" HorizontalOptions="End"/>
+        </Grid>
+
+        <Grid RowDefinitions="*,3*,2*" ColumnDefinitions="*,*" Grid.Column="1" ColumnSpacing="5">
+            <Button Text="Leer Camara" Clicked="read_Camera" 
+                    Grid.Row="0" Grid.Column="0" IsEnabled="{Binding can_Init}"/>
+            <Button Text="Detener Camara" Clicked="stop_Camara" 
+                    Grid.Row="0" Grid.Column="1" IsEnabled="{Binding can_Stop}"/>
+            <Label x:Name="error" Grid.Row="1" Grid.Column="0" TextColor="White" FontSize="14" 
+                    Text="{Binding Error}" FontAttributes="Bold"/>
+            <Grid Grid.Column="0" Grid.Row="2" RowDefinitions="*,*">
+                <Label Text="{Binding Source={x:Reference minS},
+                        Path=Value, 
+                        StringFormat='Valor minimo de {0:F0}' }" Grid.Row="0" TextColor="White" FontSize="14"
+                           FontAttributes="Bold"/>
+                <Label Text="{Binding Source={x:Reference maxS},
+                        Path=Value, 
+                        StringFormat='Valor maximo de {0:F0}' }" Grid.Row="1" TextColor="White" FontSize="14"
+                           FontAttributes="Bold"/>
+            </Grid>
+            <Grid Grid.Column="1" Grid.Row="2" RowDefinitions="*,*">
+                <Slider x:Name="minS" Minimum="0" Maximum="{Binding Source={x:Reference maxS},Path=Value}" Grid.Row="0"/>
+                <Slider x:Name="maxS" Minimum="{Binding Source={x:Reference minS},Path=Value}" Maximum="255" Grid.Row="1"/>
+            </Grid>
+            
+            
+        </Grid>
+
+    </Grid>
+
+</ContentPage>

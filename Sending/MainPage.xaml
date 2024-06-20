@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PatronReciclabes.MainPage"
+             BindingContext="{Binding Source={RelativeSource Self}}"
+             BackgroundColor="Black">
+
+    <Grid ColumnDefinitions="2*,*">
+        <Grid Grid.Column="0">
+            <Image x:Name="camara" Source="{Binding Source_cam}" />
+            <Label x:Name="dir" TextColor="White" FontSize="14" Text="{Binding Texto}"
+                    FontAttributes="Bold"/>
+            <Label Text="{Binding Process_list}" TextColor="White" FontSize="14"
+                    FontAttributes="Bold" VerticalOptions="End" HorizontalOptions="End"/>
+        </Grid>
+
+        <Grid RowDefinitions="*,2*,*" ColumnDefinitions="*,*" Grid.Column="1">
+            <Button Text="Leer Camara" Clicked="read_Camera" 
+                    Grid.Row="0" Grid.Column="0" IsEnabled="{Binding can_Init}"/>
+            <Button Text="Detener Camara" Clicked="stop_Camara" 
+                    Grid.Row="0" Grid.Column="1" IsEnabled="{Binding can_Stop}"/>
+            <Label x:Name="error" Grid.Row="1" Grid.Column="0" TextColor="White" FontSize="14" 
+                    Text="{Binding Error}" FontAttributes="Bold"/>
+            <Label Text="{Binding Source={x:Reference sat},
+                Path=Value, 
+                StringFormat='Afinamiento de {0:F0}' }"  Grid.Column="0" Grid.Row="2" TextColor="White" FontSize="14"
+                   FontAttributes="Bold"/>
+            <Slider x:Name="sat" Minimum="-5" Maximum="5" Grid.Column="1" Grid.Row="2"/>
+        </Grid>
+
+    </Grid>
+
+</ContentPage>

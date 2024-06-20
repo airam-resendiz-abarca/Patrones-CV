@@ -1,0 +1,27 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.9.34616.47
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PatronReciclabes", "PatronReciclabes\PatronReciclabes.csproj", "{B31CD71C-6259-492B-ABFD-88CCB851556C}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B31CD71C-6259-492B-ABFD-88CCB851556C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B31CD71C-6259-492B-ABFD-88CCB851556C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B31CD71C-6259-492B-ABFD-88CCB851556C}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{B31CD71C-6259-492B-ABFD-88CCB851556C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B31CD71C-6259-492B-ABFD-88CCB851556C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B31CD71C-6259-492B-ABFD-88CCB851556C}.Release|Any CPU.Deploy.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {64D3F5C0-36FE-49EA-A9A1-3067483A8976}
+	EndGlobalSection
+EndGlobal
