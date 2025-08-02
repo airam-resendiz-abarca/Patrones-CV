@@ -7,8 +7,6 @@ import utilities
 import sys
 import threading
 
-import filtros as flt
-
 comandos = {
     "minV":0,
     "maxV":170
@@ -69,7 +67,10 @@ if __name__ == "__main__":
         ret,frameOR = camera.read()
         frameOR = cv2.flip(frameOR,1)
         img = utilities.getROI(frameOR.copy())
-        imgprom2 = utilities.processImg(img.copy())
+        imgprom2 = utilities.processImg(
+            img.copy(),
+            minV=comandos["minV"],
+            maxV=comandos["maxV"])
 
         trecMax = threading.Thread(target=threadFunMax,args=(imgprom2.copy().flatten(),))
         trecMax.start()
@@ -102,7 +103,7 @@ if __name__ == "__main__":
         
         cv2.putText(imgshow,lastText,orig,2,1,(128),2,cv2.LINE_AA)
         cv2.imwrite(img_path,imgshow) #Guarda la imagen en un archivo
-        print(img_path)#Envia la direccion y nombre del archivo al proceso principal
+        print(f"{img_path} #{recMax} #{recMin}")#Envia la direccion y nombre del archivo al proceso principal
         
         inp = list_Command(input()) #Obtiene la entrada del proceso principal para permitirle tomar otra captura
         

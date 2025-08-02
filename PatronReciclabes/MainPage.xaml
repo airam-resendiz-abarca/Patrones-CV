@@ -14,27 +14,42 @@
                     FontAttributes="Bold" VerticalOptions="End" HorizontalOptions="End"/>
         </Grid>
 
-        <Grid RowDefinitions="*,3*,2*" ColumnDefinitions="*,*" Grid.Column="1" ColumnSpacing="5">
-            <Button Text="Leer Camara" Clicked="read_Camera" 
+        <Grid RowDefinitions="*,3*,2*" Grid.Column="1">
+            <Grid ColumnDefinitions="*,*" Padding="5" ColumnSpacing="10">
+                <Button Text="Leer Camara" Clicked="read_Camera" 
                     Grid.Row="0" Grid.Column="0" IsEnabled="{Binding can_Init}"/>
-            <Button Text="Detener Camara" Clicked="stop_Camara" 
+                <Button Text="Detener Camara" Clicked="stop_Camara" 
                     Grid.Row="0" Grid.Column="1" IsEnabled="{Binding can_Stop}"/>
-            <Label x:Name="error" Grid.Row="1" Grid.Column="0" TextColor="White" FontSize="14" 
-                    Text="{Binding Error}" FontAttributes="Bold"/>
-            <Grid Grid.Column="0" Grid.Row="2" RowDefinitions="*,*">
-                <Label Text="{Binding Source={x:Reference minS},
+            </Grid>
+            
+            <Grid Grid.Row="1" Grid.Column="0" ColumnDefinitions="*,*,*">
+                <Label x:Name="error" Grid.Column="0" TextColor="White" FontSize="14" 
+                       Text="{Binding Error}" FontAttributes="Bold"/>
+
+                <Label x:Name="MaxVec" Text="{Binding MaxVect}" Grid.Column="1" TextColor="White" FontSize="14" 
+                       FontAttributes="Bold"/>
+                <Label x:Name="MinVec" Grid.Column="2" TextColor="White" FontSize="14" 
+                       Text="{Binding MinVect}" FontAttributes="Bold"/>
+
+
+            </Grid >
+            <Grid ColumnDefinitions="*,2*" Grid.Row="2" Margin="5">
+                <Grid Grid.Column="0"  RowDefinitions="*,*">
+                    <Label Text="{Binding Source={x:Reference minS},
                         Path=Value, 
                         StringFormat='Valor minimo de {0:F0}' }" Grid.Row="0" TextColor="White" FontSize="14"
                            FontAttributes="Bold"/>
-                <Label Text="{Binding Source={x:Reference maxS},
+                    <Label Text="{Binding Source={x:Reference maxS},
                         Path=Value, 
                         StringFormat='Valor maximo de {0:F0}' }" Grid.Row="1" TextColor="White" FontSize="14"
                            FontAttributes="Bold"/>
+                </Grid>
+                <Grid Grid.Column="1" RowDefinitions="*,*">
+                    <Slider x:Name="minS" Minimum="0" Maximum="{Binding Source={x:Reference maxS},Path=Value}" Grid.Row="0"/>
+                    <Slider x:Name="maxS" Minimum="{Binding Source={x:Reference minS},Path=Value}" Maximum="255" Grid.Row="1"/>
+                </Grid>
             </Grid>
-            <Grid Grid.Column="1" Grid.Row="2" RowDefinitions="*,*">
-                <Slider x:Name="minS" Minimum="0" Maximum="{Binding Source={x:Reference maxS},Path=Value}" Grid.Row="0"/>
-                <Slider x:Name="maxS" Minimum="{Binding Source={x:Reference minS},Path=Value}" Maximum="255" Grid.Row="1"/>
-            </Grid>
+            
             
             
         </Grid>

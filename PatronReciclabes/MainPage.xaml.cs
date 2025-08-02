@@ -9,7 +9,7 @@ namespace PatronReciclabes
         /// <summary>
         /// Variables de control temporales
         /// </summary>
-        private string texto,error_msg,source_cam,process_list;
+        private string texto,error_msg,source_cam,process_list,maxvect,minvect;
         private string path,chat;
 
         private bool process_running;
@@ -46,6 +46,32 @@ namespace PatronReciclabes
             {
                 error_msg = value;
                 OnPropertyChanged(nameof(Error));
+            }
+        }
+
+        public string MaxVect
+        {
+            get
+            {
+                return maxvect;
+            }
+            set
+            {
+                maxvect = value;
+                OnPropertyChanged(nameof(MaxVect));
+            }
+        }
+
+        public string MinVect
+        {
+            get
+            {
+                return minvect;
+            }
+            set
+            {
+                minvect = value;
+                OnPropertyChanged(nameof(MinVect));
             }
         }
 
@@ -103,6 +129,7 @@ namespace PatronReciclabes
                 OnPropertyChanged(nameof(Chat));
             }
         }
+
 
         public MainPage()
         {
@@ -183,7 +210,7 @@ namespace PatronReciclabes
                 else
                 {
                     FileStream file;
-                    try { file = new FileStream(e.Data, FileMode.Open); }
+                    try { file = new FileStream(getValues(e.Data), FileMode.Open); }
                     catch { return; }
 
                     byte[] data_byte = new byte[file.Length];
@@ -205,6 +232,13 @@ namespace PatronReciclabes
             }
         }
 
+        private string getValues(string datos)
+        {
+            string[] data = datos.Split("#");
+            MaxVect = data[1];
+            MinVect = data[2];
+            return data[0].Replace(" ","");
+        }
 
         private void change_Image()
         {

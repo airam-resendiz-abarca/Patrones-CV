@@ -4,10 +4,7 @@ import tkinter as Tk
 from tkinter.filedialog import askopenfilename
 
 import sys
-sys.path.insert(0,'C:\\Users\\aritagamer\\Documents\\python_modules')
 
-import try_python
-import filtros_II as f2
 
 def concat_img(*args) -> np.ndarray:
 
@@ -29,10 +26,13 @@ def getROI(frameOR:np.ndarray)->np.ndarray:
     return cv2.cvtColor( frame , cv2.COLOR_BGR2GRAY).astype("uint8")
     #Filtros de imagen
 
-def processImg(frameOR:np.ndarray)->np.ndarray:
-    
+def processImg(frameOR:np.ndarray,maxV = 170,minV = 0)->np.ndarray:
     imgblur = cv2.medianBlur(frameOR.copy(),3)
-    imgprom4 = cv2.inRange(imgblur.copy(),0,170)/255
+    
+    
+    
+    imgprom3 = np.e - np.power(np.e,301/(imgblur + 301))
+    imgprom4 = cv2.inRange(imgblur.copy(),minV,maxV)/255
     height = 100
     
     #Encontrar marcos
